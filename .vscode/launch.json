@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "调试: 压缩命令",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/huffman.exe",
+            "args": ["c", "debug.huf", "test.txt"],
+            "cwd": "${workspaceFolder}",
+            "miDebuggerPath": "C:/Users/FOREVER/Dev-Cpp/MinGW64/bin/gdb.exe",
+            "preLaunchTask": "编译 Huffman",
+            "stopAtEntry": false,
+            "externalConsole": false
+        },
+        {
+            "name": "调试: 解压命令",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/huffman.exe",
+            "args": ["d", "debug.huf", "-d", "debug_out"],
+            "cwd": "${workspaceFolder}",
+            "miDebuggerPath": "C:/Users/FOREVER/Dev-Cpp/MinGW64/bin/gdb.exe",
+            "preLaunchTask": "编译 Huffman",
+            "stopAtEntry": false,
+            "externalConsole": false
+        }
+    ]
+}

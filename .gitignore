@@ -1,0 +1,28 @@
+# 大文件 + 个人数据 (不上传)
+5.16/
+benchmark_data/
+*.jpg
+*.JPG
+*.png
+*.PNG
+
+# 编译产物
+*.exe
+*.o
+*.gch
+
+# 测试产物
+*.huf
+_tests/files/bin.exe
+_tests/files/code.c
+
+# Office 临时文件
+~$*
+*.docx
+
+# 敏感信息
+.env
+*.key
+*api*
+*secret*
+*token*

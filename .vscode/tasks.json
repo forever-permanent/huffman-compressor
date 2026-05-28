@@ -1,0 +1,54 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "编译 Huffman",
+            "type": "shell",
+            "command": "C:/Users/FOREVER/Dev-Cpp/MinGW64/bin/gcc",
+            "args": [
+                "-Wall", "-Wextra", "-std=c11", "-O2", "-g",
+                "-o", "huffman.exe",
+                "main.c", "huffman.c", "compress.c", "decompress.c"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "运行测试 (全部)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd \"${workspaceFolder}\" && rm -f test.txt single.txt empty.txt && echo 'hello world this is a test file for huffman compression' > test.txt && printf 'aaaaaaaaaaaaaaaaaaaa' > single.txt && touch empty.txt && echo '=== 测试1: 单文本 ===' && ./huffman c t1.huf test.txt && ./huffman d t1.huf -d out1 && diff test.txt out1/test.txt && echo '通过' && echo '=== 测试2: 二进制 ===' && cp huffman.exe bin.bin && ./huffman c t2.huf bin.bin && ./huffman d t2.huf -d out2 && diff bin.bin out2/bin.bin && echo '通过' && echo '=== 测试3: 单字符 ===' && ./huffman c t3.huf single.txt && ./huffman d t3.huf -d out3 && diff single.txt out3/single.txt && echo '通过' && echo '=== 测试4: 空文件 ===' && ./huffman c t4.huf empty.txt && ./huffman d t4.huf -d out4 && diff empty.txt out4/empty.txt && echo '通过' && echo '=== 测试5: 多文件打包 ===' && ./huffman c t5.huf test.txt single.txt empty.txt && ./huffman d t5.huf -d out5 && diff test.txt out5/test.txt && diff single.txt out5/single.txt && diff empty.txt out5/empty.txt && echo '通过' && echo '=== 测试6: Benchmark ===' && ./huffman b test.txt"
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "清理编译产物",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "cd \"${workspaceFolder}\" && rm -rf *.o *.exe *.huf out1 out2 out3 out4 out5 bin.bin benchmark_extract test.txt single.txt empty.txt"
+            ],
+            "presentation": {
+                "reveal": "always"
+            }
+        }
+    ]
+}
